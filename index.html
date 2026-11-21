@@ -23,6 +23,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
 <meta name="theme-color" content="#0b0712">
 <link rel="canonical" href="https://heartrelay.tekneio.com/">
+<link rel="alternate" hreflang="de" href="https://heartrelay.tekneio.com/">
+<link rel="alternate" hreflang="en" href="https://heartrelay.tekneio.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://heartrelay.tekneio.com/en/">
 
 <script type="application/ld+json">
 {
@@ -176,7 +179,7 @@
 </head>
 <body>
 
-<button id="lang-toggle" aria-label="Switch to English" style="position:fixed;top:20px;right:24px;z-index:1000;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);color:#fff;font-size:12px;font-weight:700;letter-spacing:0.08em;padding:6px 14px;border-radius:20px;cursor:pointer;backdrop-filter:blur(14px);">EN</button>
+<a id="lang-toggle" href="en/" hreflang="en" aria-label="Switch to English" style="position:fixed;top:20px;right:24px;z-index:1000;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);color:#fff;font-size:12px;font-weight:700;letter-spacing:0.08em;padding:6px 14px;border-radius:20px;text-decoration:none;backdrop-filter:blur(14px);">EN</a>
 
 <!-- HERO -->
 <section class="hero">
@@ -362,84 +365,17 @@
 </footer>
 
 <script>
-const T = {
-  'badge':   { de: 'Jetzt im App Store', en: 'Now on the App Store' },
-  'sh-label': { de: 'Die App', en: 'The app' },
-  'sh-h': { de: 'Ein Knopf zum Starten.<br><span class="dim">Der Rest ist optional.</span>', en: 'One button to start.<br><span class="dim">Everything else is optional.</span>' },
-  'tagline': { de: 'Dein Puls von der Apple Watch auf den Bike-Computer.', en: 'Your Apple Watch heart rate on your bike computer.' },
-  'sub':     { de: 'Das iPhone wird zum Bluetooth-Brustgurt: Karoo, Wahoo, Garmin, Zwift, Peloton – alles, was einen Herzfrequenzsensor annimmt. Kein Abo, keine Konten, keine Telemetrie.', en: 'Your iPhone becomes a Bluetooth chest strap: Karoo, Wahoo, Garmin, Zwift, Peloton – anything that accepts a heart rate sensor. No subscription, no accounts, no telemetry.' },
-  't1': { de: 'Apple Watch', en: 'Apple Watch' },
-  't2': { de: 'AirPods Pro 3 · Brustgurt', en: 'AirPods Pro 3 · chest strap' },
-  't3': { de: 'Bluetooth-Standard', en: 'Bluetooth standard' },
-  't4': { de: 'Keine Telemetrie', en: 'No telemetry' },
-  'n1':  { de: 'Apple Watch', en: 'Apple Watch' },
-  'n1s': { de: 'oder AirPods Pro 3 /<br>Brustgurt (iOS 26)', en: 'or AirPods Pro 3 /<br>chest strap (iOS 26)' },
-  'l1':  { de: 'Puls', en: 'Heart rate' },
-  'n2s': { de: 'sendet als Bluetooth-<br>Herzfrequenzsensor', en: 'broadcasts as a Bluetooth<br>heart rate sensor' },
-  'n3':  { de: 'Bike-Computer', en: 'Bike computer' },
-  'n3s': { de: 'oder Trainings-App,<br>Trainer, Rudergerät', en: 'or training app,<br>trainer, rower' },
-  's1-label': { de: 'So funktioniert\'s', en: 'How it works' },
-  's1-h': { de: 'Drei Schritte,<br><span class="dim">dann fährst du.</span>', en: 'Three steps,<br><span class="dim">then you ride.</span>' },
-  's1-p': { de: 'Keine Konfiguration, kein Konto. Heart Relay nutzt das Bluetooth-Herzfrequenzprofil, das jeder Brustgurt spricht.', en: 'No configuration, no account. Heart Relay uses the Bluetooth heart rate profile every chest strap speaks.' },
-  'st1-h': { de: 'Start tippen', en: 'Tap Start' },
-  'st1-p': { de: 'Auf dem iPhone oder auf der Uhr. Die Watch misst den Puls und schickt ihn ans iPhone.', en: 'On the iPhone or on the watch. The watch measures your heart rate and sends it to the iPhone.' },
-  'st2-h': { de: '„Heart Relay“ wählen', en: 'Pick “Heart Relay”' },
-  'st2-p': { de: 'Am Bike-Computer oder in der App: Sensoren → Herzfrequenz hinzufügen → Heart Relay. Fragt das Gerät nach einem Code, steht er auf dem iPhone.', en: 'On the bike computer or in the app: Sensors → add heart rate → Heart Relay. If the device asks for a code, it shows on the iPhone.' },
-  'st3-h': { de: 'Losfahren', en: 'Ride' },
-  'st3-p': { de: 'Sobald der Empfänger verbunden ist, darf das iPhone in die Tasche und gesperrt werden. Die Verbindung bleibt.', en: 'Once the receiver is connected, the iPhone can go in your pocket and be locked. The connection stays.' },
-  'f-label': { de: 'Funktionen', en: 'Features' },
-  'f-h': { de: 'Alles, was du<br><span class="dim">unterwegs brauchst.</span>', en: 'Everything you need<br><span class="dim">on the road.</span>' },
-  'c1-h': { de: 'Bluetooth-Standard', en: 'Bluetooth standard' },
-  'c1-p': { de: 'Das iPhone tritt als normaler Herzfrequenzsensor auf. Funktioniert mit jedem Gerät und jeder App, die einen Brustgurt annimmt. Kein ANT+ nötig.', en: 'The iPhone appears as a regular heart rate sensor. Works with any device or app that accepts a chest strap. No ANT+ needed.' },
-  'c2-h': { de: 'Pulszonen &amp; Alarme', en: 'Heart rate zones &amp; alerts' },
-  'c2-p': { de: 'Fünf Zonen aus Alter und Ruhepuls, auf Wunsch aus Health. Bei jedem Zonenwechsel Haptik, Ton oder Ansage, auf der Uhr und auf dem iPhone.', en: 'Five zones from age and resting heart rate, optionally taken from Health. Haptic, sound or voice on every zone change, on the watch and on the iPhone.' },
-  'c3-h': { de: 'Puls-Ansage', en: 'Heart rate announcements' },
-  'c3-p': { de: 'Sagt den Puls, wenn er sich um den gewählten Schritt ändert, beim Heben des Handgelenks oder per Doppeltipp. Stimme und Sprache wählbar.', en: 'Speaks your heart rate when it changes by the chosen step, on wrist raise or on double tap. Voice and language selectable.' },
-  'c4-h': { de: 'AirPods Pro 3 &amp; Brustgurt<span class="new">iOS 26</span>', en: 'AirPods Pro 3 &amp; chest strap<span class="new">iOS 26</span>' },
-  'c4-p': { de: 'Ohne Apple Watch: Der Puls der AirPods Pro 3 oder eines in iOS verbundenen Brustgurts wird genauso weitergereicht.', en: 'No Apple Watch? The heart rate from AirPods Pro 3 or a chest strap connected in iOS is relayed just the same.' },
-  'c5-h': { de: 'Live Activity', en: 'Live Activity' },
-  'c5-p': { de: 'Puls, Zone, Laufzeit und Verbindungsstatus auf dem Sperrbildschirm und in der Dynamic Island, mit Stop-Knopf.', en: 'Heart rate, zone, elapsed time and connection status on the Lock Screen and in the Dynamic Island, with a Stop button.' },
-  'c6-h': { de: 'Fahrt nach Apple Health', en: 'Ride to Apple Health' },
-  'c6-p': { de: 'FIT-Datei vom Bike-Computer importieren: Route, Puls, Distanz, Kalorien, Leistung und Trittfrequenz landen als Workout in Health.', en: 'Import the FIT file from your bike computer: route, heart rate, distance, calories, power and cadence land in Health as a workout.' },
-  'k-label': { de: 'Kompatibilität', en: 'Compatibility' },
-  'k-h': { de: 'Wenn es einen Brustgurt kann,<br><span class="dim">kann es Heart Relay.</span>', en: 'If it takes a chest strap,<br><span class="dim">it takes Heart Relay.</span>' },
-  'k-p': { de: 'Getestet mit dem Hammerhead Karoo 2. Alle anderen Geräte sprechen dasselbe Bluetooth-Profil (Heart Rate Service). Kein ANT+, das iPhone hat keinen ANT+-Funk.', en: 'Tested with the Hammerhead Karoo 2. All other devices speak the same Bluetooth profile (Heart Rate Service). No ANT+, the iPhone has no ANT+ radio.' },
-  'p-label': { de: 'Datenschutz', en: 'Privacy' },
-  'p-h': { de: 'Dein Puls bleibt<br><span class="dim">bei dir.</span>', en: 'Your heart rate<br><span class="dim">stays with you.</span>' },
-  'p-p': { de: 'Heart Relay hat keinen Server, keine Analyse, keine Konten. Der Puls geht per Bluetooth genau an das eine Gerät, das du verbindest, sonst nirgendwohin.', en: 'Heart Relay has no server, no analytics, no accounts. Your heart rate goes via Bluetooth to the one device you connect, and nowhere else.' },
-  'p1': { de: 'Server · Netzwerk', en: 'Servers · network' },
-  'p2': { de: 'Tracker · Werbung', en: 'Trackers · ads' },
-  'p3': { de: 'Kauf, kein Abo', en: 'Purchase, no subscription' },
-  'cta-h': { de: 'Bereit, die Uhr<br><span style="background:linear-gradient(135deg,var(--red),var(--red-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">am Lenker zu sehen?</span>', en: 'Ready to see your watch<br><span style="background:linear-gradient(135deg,var(--red),var(--red-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">on the handlebar?</span>' },
-  'cta-sub': { de: 'Kostenlos laden und 7 Tage testen. Danach ein einmaliger Kauf, kein Abo.', en: 'Free to download with a 7-day trial. After that, a one-time purchase. No subscription.' },
-  'cta-btn': { de: 'Im App Store laden', en: 'Get it on the App Store' },
-  'f-more': { de: 'Mehr von TEKNEIO', en: 'More from TEKNEIO' },
-  'f-streak': { de: 'Streak: Workout-Tracker für iPhone und Apple Watch', en: 'Streak: workout tracker for iPhone and Apple Watch' },
-  'f-about': { de: 'Apple Watch und AirPods Pro 3 als Bluetooth-Herzfrequenzsensor. Made in Switzerland.', en: 'Apple Watch and AirPods Pro 3 as a Bluetooth heart rate sensor. Made in Switzerland.' },
-  'f-support': { de: 'Support', en: 'Support' },
-  'f-help': { de: 'Hilfe &amp; FAQ', en: 'Help &amp; FAQ' },
-  'f-legal': { de: 'Rechtliches', en: 'Legal' },
-  'f-privacy': { de: 'Datenschutz', en: 'Privacy Policy' },
-  'f-terms': { de: 'Lizenzbedingungen', en: 'License Agreement' },
-  'f-copy': { de: '© 2026 Anastasios Panagou · TEKNEIO. Heart Relay. Alle Rechte vorbehalten.', en: '© 2026 Anastasios Panagou · TEKNEIO. Heart Relay. All rights reserved.' },
-  'f-req': { de: 'iOS 17+ · watchOS 10+ · AirPods Pro 3 und Brustgurt ab iOS 26', en: 'iOS 17+ · watchOS 10+ · AirPods Pro 3 and chest strap from iOS 26' },
-  'f-tm': { de: 'Apple, Apple Watch, AirPods und iPhone sind Marken von Apple Inc. Hammerhead, Karoo, Wahoo, Garmin, Zwift und weitere genannte Namen sind Marken ihrer Inhaber; Heart Relay steht in keiner Verbindung zu ihnen.', en: 'Apple, Apple Watch, AirPods and iPhone are trademarks of Apple Inc. Hammerhead, Karoo, Wahoo, Garmin, Zwift and other names mentioned are trademarks of their owners; Heart Relay is not affiliated with any of them.' },
-};
-let currentLang = 'de';
-function setLang(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-key]').forEach(el => { const k = el.dataset.key; if (T[k]) el.innerHTML = T[k][lang]; });
-  document.querySelectorAll('img[data-shot]').forEach(img => { img.src = 'screenshots/' + lang + '/' + img.dataset.shot + '.jpg'; img.alt = img.dataset['alt' + (lang === 'de' ? 'De' : 'En')]; });
-  const btn = document.getElementById('lang-toggle');
-  btn.textContent = lang === 'de' ? 'EN' : 'DE';
-  btn.setAttribute('aria-label', lang === 'de' ? 'Switch to English' : 'Auf Deutsch wechseln');
-}
 document.addEventListener('DOMContentLoaded', () => {
-  const userLang = (navigator.language || 'de').toLowerCase();
-  setLang(userLang.startsWith('de') ? 'de' : 'en');
-  document.getElementById('lang-toggle').addEventListener('click', () => setLang(currentLang === 'de' ? 'en' : 'de'));
-  const els = document.querySelectorAll('.section, .cta-section, footer');
+  // nur-de:start
+  // Die englische Fassung ist eine eigene Seite (en/, erzeugt mit tools/build-en.mjs).
+  // Wer keinen deutschen Browser hat, sieht den Weg dorthin deutlicher.
+  if (!(navigator.language || 'de').toLowerCase().startsWith('de')) {
+    const en = document.getElementById('lang-toggle');
+    en.textContent = 'English version →';
+    en.style.background = 'rgba(255,255,255,0.24)';
+  }
+  // nur-de:ende
+  const els =document.querySelectorAll('.section, .cta-section, footer');
   els.forEach(s => s.classList.add('reveal'));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -80px 0px', threshold: 0.05 });
