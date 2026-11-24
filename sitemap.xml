@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://heartrelay.tekneio.com/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://heartrelay.tekneio.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartrelay.tekneio.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://heartrelay.tekneio.com/en/"/>
-    <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://heartrelay.tekneio.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartrelay.tekneio.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://heartrelay.tekneio.com/"/>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://heartrelay.tekneio.com/en/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://heartrelay.tekneio.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://heartrelay.tekneio.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://heartrelay.tekneio.com/en/"/>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://heartrelay.tekneio.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://heartrelay.tekneio.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://heartrelay.tekneio.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://heartrelay.tekneio.com/"/>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
