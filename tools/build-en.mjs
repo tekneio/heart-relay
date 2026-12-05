@@ -9,6 +9,9 @@ const { meta, alts = {}, texts } = JSON.parse(readFileSync('tools/en.json', 'utf
 let html = readFileSync('de/index.html', 'utf8');
 // Die englische Seite liegt eine Ebene höher als die Quelle: lokale Verweise ohne «../».
 html = html.replace(/\b(src|href|poster)="\.\.\//g, '$1="');
+html = html.replace(/\bsrcset="([^"]*)"/g, (_, v) => `srcset="${v.replace(/(^|,\s*)\.\.\//g, '$1')}"`);
+// Datenschutz und Support von der englischen Seite aus auf Englisch öffnen.
+html = html.replace(/\b(privacy|support)\.html#de"/g, '$1.html#en"');
 
 function closing(tag, from) {
   const re = new RegExp(`<(/?)${tag}\\b`, 'g');
@@ -43,7 +46,7 @@ for (const key of Object.keys(texts)) if (!used.has(key)) console.warn(`en.json:
 // 2. Bildschirmfotos mit Sprachfassung (data-shot) und ihr Alternativtext.
 html = html.replace(/<img\b[^>]*\bdata-shot="[^"]+"[^>]*>/g, img => {
   const en = img.match(/data-alt-en="([^"]*)"/)?.[1];
-  img = img.replace(/src="screenshots\/de\//, 'src="screenshots/en/');
+  img = img.replace(/screenshots\/de\//g, 'screenshots/en/');
   return en === undefined ? img : img.replace(/\balt="[^"]*"/, `alt="${en}"`);
 });
 
@@ -77,11 +80,11 @@ sub(/([ \t]*)\/\/ nur-de:start[\s\S]*?\/\/ nur-de:ende\n/, (_, e) => [
   `// The German version lives at de/. German browsers get a clearer way there.`,
   `if ((navigator.language || 'en').toLowerCase().startsWith('de')) {`,
   `  const de = document.getElementById('lang-toggle');`,
-  `  de.textContent = 'Deutsche Version →';`,
-  `  de.style.background = 'rgba(255,255,255,0.24)';`,
+  `  de.classList.add('is-hint');`,
   `}`,
 ].map(z => e + z).join('\n') + '\n');
-sub(/(<a id="lang-toggle" href=")(" hreflang=")en(" aria-label=")[^"]*("[^>]*>)[^<]*</, '$1de/$2de$3Auf Deutsch wechseln$4DE<');
+sub(/(<a id="lang-toggle" href=")(" hreflang=")en(" aria-label=")[^"]*("[^>]*>)[^<]*</, '$1de/$2de$3Auf Deutsch wechseln$4Deutsch<');
+html = html.replace('aria-label="Auf Deutsch wechseln" lang="en"', 'aria-label="Auf Deutsch wechseln" lang="de"');
 
 writeFileSync('index.html', html);
 
