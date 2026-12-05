@@ -12,6 +12,8 @@ html = html.replace(/\b(src|href|poster)="\.\.\//g, '$1="');
 html = html.replace(/\bsrcset="([^"]*)"/g, (_, v) => `srcset="${v.replace(/(^|,\s*)\.\.\//g, '$1')}"`);
 // Datenschutz und Support von der englischen Seite aus auf Englisch öffnen.
 html = html.replace(/\b(privacy|support)\.html#de"/g, '$1.html#en"');
+// Vorschaubild für Links: englische Fassung.
+html = html.replace(/og-de\.jpg/g, 'og-en.jpg');
 
 function closing(tag, from) {
   const re = new RegExp(`<(/?)${tag}\\b`, 'g');
