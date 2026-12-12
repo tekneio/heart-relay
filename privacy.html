@@ -112,7 +112,7 @@
     </div>
 
     <div class="meta">
-      Last updated: September 16, 2026 (v2) &nbsp;&middot;&nbsp;
+      Last updated: December 12, 2026 (v3) &nbsp;&middot;&nbsp;
       Developer: Anastasios Panagou, Switzerland &nbsp;&middot;&nbsp;
       Platforms: iOS &amp; watchOS &nbsp;&middot;&nbsp;
       <a href="mailto:hello@tekneio.com">hello@tekneio.com</a>
@@ -126,16 +126,17 @@
     <h3>2.1 Heart Rate <span class="badge">Sensitive</span></h3>
     <p>During a session, your current heart rate is read from the Apple Watch (via a HealthKit workout session on the watch) or, on iOS 26, from AirPods Pro 3 or a Bluetooth heart rate monitor connected in iOS (via a HealthKit workout session on the iPhone). The value is transferred from the watch to the iPhone using Apple&rsquo;s WatchConnectivity and is shown on both devices.</p>
     <p>The iPhone then broadcasts the current heart rate over Bluetooth Low Energy using the standard Heart Rate Service, exactly like a chest strap would. Only devices you actively connect (for example a bike computer or a training app) receive this value. Heart Rate values are kept in memory only and are not written to a database by the app. They are not transmitted anywhere else.</p>
+    <p>If you use the Heart Relay extension on a Hammerhead Karoo, the bike computer sends power, cadence, speed and distance to the iPhone over Bluetooth during a session. The iPhone passes these values to the watch, which adds them to the cycling workout in Apple Health (speed and distance only for indoor rides). The values are not stored anywhere else and not transmitted to anyone.</p>
 
     <h3>2.2 Health Data (Apple Health) <span class="badge">Sensitive</span></h3>
-    <p>With your permission, the app reads from Apple Health: heart rate (for the live session from AirPods Pro 3 or a chest strap), your date of birth and resting heart rate (to pre-fill heart rate zones), your body mass and biological sex (to estimate calories for an imported ride when the file contains none), and existing workouts (to detect duplicates before an import). With your permission, the app writes to Apple Health: the workout of a session, if you choose to keep it, and imported rides (workout, route, heart rate, distance, active energy, cadence, power, speed).</p>
+    <p>With your permission, the app reads from Apple Health: heart rate (for the live session from AirPods Pro 3 or a chest strap), your date of birth and resting heart rate (to pre-fill heart rate zones), your body mass and biological sex (to estimate calories for an imported ride when the file contains none, and for a session when the watch measures none), and existing workouts (to detect duplicates before an import). On the Apple Watch, the app reads your heart rate during a session and, for the same calorie estimate, your body mass, biological sex and date of birth. With your permission, the app writes to Apple Health: the workout of a session, if you choose to keep it (with heart rate, active and resting energy and, with the Karoo extension, power, cadence, speed and distance), and imported rides (workout, route, heart rate, distance, active energy, cadence, power, speed).</p>
     <p>Health data is processed on your device only. The app never sends Health data to us, to servers, to advertising or analytics providers, or to any recipient you did not choose yourself. In normal operation, the only Health data that leaves the iPhone is the current heart rate, over Bluetooth, to the bike computer or training app you connect (see 2.1). Anything you send us yourself, such as an e-mail or a shared connection log, is described in section 4. You can revoke access at any time in Settings &gt; Privacy &amp; Security &gt; Health &gt; Heart Relay.</p>
 
     <h3>2.3 FIT Files</h3>
     <p>Ride files (.fit) that you open in the app or place in the app&rsquo;s folder in the Files app are parsed on your device and stay there until you delete them. The app does not upload them.</p>
 
     <h3>2.4 Settings</h3>
-    <p>Activity type, heart rate zone parameters (age, resting heart rate), alert and announcement preferences, voice selection and similar settings are stored locally in the app&rsquo;s preferences and synchronised to the paired Apple Watch. They contain no identifiers.</p>
+    <p>Activity type, heart rate zone parameters (age, resting heart rate), body mass and biological sex for the calorie estimate, alert and announcement preferences, voice selection and similar settings are stored locally in the app&rsquo;s preferences and synchronised to the paired Apple Watch. They contain no identifiers.</p>
 
     <h3>2.5 Connection Log</h3>
     <p>For troubleshooting, the app keeps a local text log of connection events (app started, watch reachable, receiver connected, gaps in heart rate). It contains timestamps and technical states, no location and no account data. It stays on your device unless you choose to share it, for example by e-mail to us.</p>
@@ -199,7 +200,7 @@
     </div>
 
     <div class="meta">
-      Zuletzt aktualisiert: 16. September 2026 (v2) &nbsp;&middot;&nbsp;
+      Zuletzt aktualisiert: 12. Dezember 2026 (v3) &nbsp;&middot;&nbsp;
       Entwickler: Anastasios Panagou, Schweiz &nbsp;&middot;&nbsp;
       Plattformen: iOS &amp; watchOS &nbsp;&middot;&nbsp;
       <a href="mailto:hello@tekneio.com">hello@tekneio.com</a>
@@ -213,16 +214,17 @@
     <h3>2.1 Puls <span class="badge">Sensibel</span></h3>
     <p>W&auml;hrend einer Session liest die App den aktuellen Puls von der Apple Watch (&uuml;ber eine HealthKit-Workout-Session auf der Uhr) oder, ab iOS 26, von AirPods Pro 3 bzw. einem in iOS verbundenen Bluetooth-Herzfrequenzmesser (&uuml;ber eine HealthKit-Workout-Session auf dem iPhone). Der Wert wird per WatchConnectivity von der Uhr ans iPhone &uuml;bertragen und auf beiden Ger&auml;ten angezeigt.</p>
     <p>Das iPhone sendet den aktuellen Puls anschliessend per Bluetooth Low Energy &uuml;ber den Standard-Herzfrequenzdienst, genau wie ein Brustgurt. Nur Ger&auml;te, die Sie aktiv verbinden (z.&nbsp;B. ein Bike-Computer oder eine Trainings-App), empfangen diesen Wert. Pulswerte werden von der App nur im Arbeitsspeicher gehalten und nicht in einer Datenbank gespeichert. Sie werden nirgendwo sonst hin &uuml;bertragen.</p>
+    <p>Nutzen Sie die Heart-Relay-Erweiterung auf einem Hammerhead Karoo, sendet der Bike-Computer w&auml;hrend einer Session Leistung, Trittfrequenz, Tempo und Distanz per Bluetooth ans iPhone. Das iPhone gibt diese Werte an die Uhr weiter, die sie dem Radtraining in Apple Health hinzuf&uuml;gt (Tempo und Distanz nur bei Fahrten drinnen). Die Werte werden nirgendwo sonst gespeichert und an niemanden &uuml;bertragen.</p>
 
     <h3>2.2 Gesundheitsdaten (Apple Health) <span class="badge">Sensibel</span></h3>
-    <p>Mit Ihrer Erlaubnis liest die App aus Apple Health: den Puls (f&uuml;r die laufende Session von AirPods Pro 3 oder Brustgurt), Geburtsdatum und Ruhepuls (zur Vorbelegung der Pulszonen), Gewicht und Geschlecht (zur Kalorienschätzung einer importierten Fahrt, wenn die Datei keine enthält) sowie bestehende Workouts (zur Duplikatpr&uuml;fung vor einem Import). Mit Ihrer Erlaubnis schreibt die App in Apple Health: das Workout einer Session, falls Sie es behalten, und importierte Fahrten (Workout, Route, Puls, Distanz, aktive Energie, Trittfrequenz, Leistung, Tempo).</p>
+    <p>Mit Ihrer Erlaubnis liest die App aus Apple Health: den Puls (f&uuml;r die laufende Session von AirPods Pro 3 oder Brustgurt), Geburtsdatum und Ruhepuls (zur Vorbelegung der Pulszonen), Gewicht und Geschlecht (zur Kalorienschätzung einer importierten Fahrt, wenn die Datei keine enthält, und einer Session, wenn die Uhr keine misst) sowie bestehende Workouts (zur Duplikatpr&uuml;fung vor einem Import). Auf der Apple Watch liest die App w&auml;hrend einer Session den Puls und f&uuml;r dieselbe Kaloriensch&auml;tzung Gewicht, Geschlecht und Geburtsdatum. Mit Ihrer Erlaubnis schreibt die App in Apple Health: das Workout einer Session, falls Sie es behalten (mit Puls, aktiver Energie und Ruheenergie sowie, mit der Karoo-Erweiterung, Leistung, Trittfrequenz, Tempo und Distanz), und importierte Fahrten (Workout, Route, Puls, Distanz, aktive Energie, Trittfrequenz, Leistung, Tempo).</p>
     <p>Gesundheitsdaten werden ausschliesslich auf Ihrem Ger&auml;t bearbeitet. Die App sendet keine Gesundheitsdaten an uns, an Server, an Werbe- oder Analyseanbieter oder an einen Empf&auml;nger, den Sie nicht selbst gew&auml;hlt haben. Im normalen Betrieb verl&auml;sst als einzige Gesundheitsangabe der aktuelle Puls das iPhone, per Bluetooth an den Bike-Computer oder die Trainings-App, die Sie verbinden (siehe 2.1). Was Sie uns selbst senden, etwa eine E-Mail oder ein geteiltes Verbindungslog, beschreibt Abschnitt 4. Den Zugriff k&ouml;nnen Sie jederzeit unter Einstellungen &gt; Datenschutz &amp; Sicherheit &gt; Health &gt; Heart Relay entziehen.</p>
 
     <h3>2.3 FIT-Dateien</h3>
     <p>Fahrtdateien (.fit), die Sie in der App &ouml;ffnen oder im Ordner der App in der Dateien-App ablegen, werden auf Ihrem Ger&auml;t gelesen und bleiben dort, bis Sie sie l&ouml;schen. Die App l&auml;dt sie nirgendwohin hoch.</p>
 
     <h3>2.4 Einstellungen</h3>
-    <p>Sportart, Zonenparameter (Alter, Ruhepuls), Alarm- und Ansageeinstellungen, Stimmenwahl und &Auml;hnliches werden lokal in den App-Einstellungen gespeichert und mit der gekoppelten Apple Watch abgeglichen. Sie enthalten keine Identifikatoren.</p>
+    <p>Sportart, Zonenparameter (Alter, Ruhepuls), Gewicht und Geschlecht f&uuml;r die Kaloriensch&auml;tzung, Alarm- und Ansageeinstellungen, Stimmenwahl und &Auml;hnliches werden lokal in den App-Einstellungen gespeichert und mit der gekoppelten Apple Watch abgeglichen. Sie enthalten keine Identifikatoren.</p>
 
     <h3>2.5 Verbindungslog</h3>
     <p>Zur Fehlersuche f&uuml;hrt die App ein lokales Textprotokoll der Verbindungsereignisse (App gestartet, Uhr erreichbar, Empf&auml;nger verbunden, Pulsl&uuml;cken). Es enth&auml;lt Zeitstempel und technische Zust&auml;nde, keinen Standort und keine Kontodaten. Es bleibt auf Ihrem Ger&auml;t, ausser Sie teilen es selbst, etwa per E-Mail an uns.</p>
